@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Kemampuan</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f9fc;
+      padding: 30px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    table {
+      border-collapse: collapse;
+      margin: auto;
+      width: 90%;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      text-align: center;
+      padding: 12px;
+    }
+
+    th {
+      font-weight: bold;
+    }
+
+    /* Header kategori */
+    th[colspan="1"] {
+      background: #4caf50; /* hijau untuk tinggi */
+      color: white;
+    }
+    th[colspan="2"] {
+      background: #ff9800; /* oranye untuk rata-rata */
+      color: white;
+    }
+    th[colspan="3"] {
+      background: #f44336; /* merah untuk rendah */
+      color: white;
+    }
+
+    /* Angka header */
+    tr:nth-child(2) th {
+      background: #f1f1f1;
+      color: #333;
+    }
+
+    /* Hover efek row */
+    tr:hover td {
+      background-color: #f9f9f9;
+    }
+
+    /* Radio lebih besar */
+    input[type="radio"] {
+      transform: scale(1.3);
+      cursor: pointer;
+    }
+
+    /* Tombol */
+    button {
+      display: block;
+      margin: 20px auto;
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      background-color: #2196f3;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:disabled {
+      background-color: #bbb;
+      cursor: not-allowed;
+    }
+
+    button:hover:enabled {
+      background-color: #1976d2;
+    }
+  </style>
+</head>
+<body>
+  <h2>Penilaian Kemampuan</h2>
+  <form id="formKemampuan">
+    <table>
+      <tr>
+        <th rowspan="2">Kemampuan</th>
+        <th colspan="1">Tinggi</th>
+        <th colspan="2">Rata-Rata</th>
+        <th colspan="3">Rendah</th>
+      </tr>
+      <tr>
+        <th>6</th>
+        <th>5</th>
+        <th>4</th>
+        <th>3</th>
+        <th>2</th>
+        <th>1</th>
+      </tr>
+      <tr>
+        <td>Kemampuan Tangan</td>
+        <td><input type="radio" name="tangan" value="6"></td>
+        <td><input type="radio" name="tangan" value="5"></td>
+        <td><input type="radio" name="tangan" value="4"></td>
+        <td><input type="radio" name="tangan" value="3"></td>
+        <td><input type="radio" name="tangan" value="2"></td>
+        <td><input type="radio" name="tangan" value="1"></td>
+      </tr>
+      <tr>
+        <td>Kemampuan Matematika</td>
+        <td><input type="radio" name="matematika" value="6"></td>
+        <td><input type="radio" name="matematika" value="5"></td>
+        <td><input type="radio" name="matematika" value="4"></td>
+        <td><input type="radio" name="matematika" value="3"></td>
+        <td><input type="radio" name="matematika" value="2"></td>
+        <td><input type="radio" name="matematika" value="1"></td>
+      </tr>
+      <tr>
+        <td>Kemampuan Musik</td>
+        <td><input type="radio" name="musik" value="6"></td>
+        <td><input type="radio" name="musik" value="5"></td>
+        <td><input type="radio" name="musik" value="4"></td>
+        <td><input type="radio" name="musik" value="3"></td>
+        <td><input type="radio" name="musik" value="2"></td>
+        <td><input type="radio" name="musik" value="1"></td>
+      </tr>
+      <tr>
+        <td>Kemampuan Orang Lain</td>
+        <td><input type="radio" name="oranglain" value="6"></td>
+        <td><input type="radio" name="oranglain" value="5"></td>
+        <td><input type="radio" name="oranglain" value="4"></td>
+        <td><input type="radio" name="oranglain" value="3"></td>
+        <td><input type="radio" name="oranglain" value="2"></td>
+        <td><input type="radio" name="oranglain" value="1"></td>
+      </tr>
+      <tr>
+        <td>Kemampuan Manajerial</td>
+        <td><input type="radio" name="manajerial" value="6"></td>
+        <td><input type="radio" name="manajerial" value="5"></td>
+        <td><input type="radio" name="manajerial" value="4"></td>
+        <td><input type="radio" name="manajerial" value="3"></td>
+        <td><input type="radio" name="manajerial" value="2"></td>
+        <td><input type="radio" name="manajerial" value="1"></td>
+      </tr>
+      <tr>
+        <td>Kemampuan Kerja</td>
+        <td><input type="radio" name="kerja" value="6"></td>
+        <td><input type="radio" name="kerja" value="5"></td>
+        <td><input type="radio" name="kerja" value="4"></td>
+        <td><input type="radio" name="kerja" value="3"></td>
+        <td><input type="radio" name="kerja" value="2"></td>
+        <td><input type="radio" name="kerja" value="1"></td>
+      </tr>
+    </table>
+    <br>
+    <button type="submit" id="submitBtn" disabled>Kirim</button>
+  </form>
+
+  <script>
+    const form = document.getElementById("formKemampuan");
+    const radios = document.querySelectorAll('input[type="radio"]');
+    const submitBtn = document.getElementById("submitBtn");
+
+    // Simpan pilihan user
+    let selectedValues = {};
+
+    radios.forEach(radio => {
+      radio.addEventListener('change', () => {
+        const rowName = radio.name;
+        const value = radio.value;
+
+        // Jika sebelumnya ada pilihan di row ini, aktifkan kembali nilainya
+        if (selectedValues[rowName]) {
+          radios.forEach(r => {
+            if (r.value === selectedValues[rowName] && r.name !== rowName) {
+              r.disabled = false;
+            }
+          });
+        }
+
+        // Simpan pilihan baru
+        selectedValues[rowName] = value;
+
+        // Nonaktifkan nilai yang sama di row lain
+        radios.forEach(r => {
+          if (r.value === value && r.name !== rowName) {
+            r.disabled = true;
+          }
+        });
+
+        // Cek apakah semua row sudah terisi dan semua nilai unik
+        validateForm();
+      });
+    });
+
+    function validateForm() {
+      const rowNames = ["tangan", "matematika", "musik", "oranglain", "manajerial", "kerja"];
+      const allFilled = rowNames.every(name => selectedValues[name]);
+      const uniqueValues = new Set(Object.values(selectedValues)).size === rowNames.length;
+
+      submitBtn.disabled = !(allFilled && uniqueValues);
+    }
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("Data berhasil dikirim!\n" + JSON.stringify(selectedValues, null, 2));
+    });
+  </script>
+</body>
+</html>
